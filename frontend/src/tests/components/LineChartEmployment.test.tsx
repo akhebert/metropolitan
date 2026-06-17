@@ -1,7 +1,7 @@
-import React from 'react';
+import { vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import LineChartEmployment from '../../components/LineChartEmployment';
+import LabourEmploymentRates from '../../components/LabourEmploymentRates';
 
 // Mock Chart.js to avoid canvas rendering issues
 vi.mock('react-chartjs-2', () => ({
@@ -24,9 +24,10 @@ vi.mock('chart.js', () => ({
   Filler: {}
 }));
 
-describe('LineChartEmployment Component', () => {
+describe('LabourEmploymentRates Component', () => {
   const mockProps = {
-    showByEducation: true
+    showByEducation: true,
+    darkMode: false
   };
 
   beforeEach(() => {
@@ -35,7 +36,7 @@ describe('LineChartEmployment Component', () => {
   });
 
   it('renders the chart after data is loaded', async () => {
-    render(<LineChartEmployment {...mockProps} />);
+    render(<LabourEmploymentRates {...mockProps} />);
     
     // Wait for loading to complete
     await waitFor(() => {
@@ -47,7 +48,7 @@ describe('LineChartEmployment Component', () => {
   });
 
   it('displays data summary text', async () => {
-    render(<LineChartEmployment {...mockProps} />);
+    render(<LabourEmploymentRates {...mockProps} />);
     
     // Wait for loading to complete
     await waitFor(() => {
@@ -67,7 +68,7 @@ describe('LineChartEmployment Component', () => {
     const consoleSpy = vi.spyOn(console, 'error');
     consoleSpy.mockImplementation(() => {});
     
-    render(<LineChartEmployment {...mockProps} />);
+    render(<LabourEmploymentRates {...mockProps} />);
     
     // Wait for rendering to complete
     await waitFor(() => {
@@ -82,7 +83,7 @@ describe('LineChartEmployment Component', () => {
 
   // Additional test for chart configuration
   it('renders chart with correct title based on current view', async () => {
-    render(<LineChartEmployment {...mockProps} />);
+    render(<LabourEmploymentRates {...mockProps} />);
     
     await waitFor(() => {
       expect(screen.queryByText(/Loading.../i)).not.toBeInTheDocument();

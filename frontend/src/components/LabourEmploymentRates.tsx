@@ -25,18 +25,18 @@ ChartJS.register(
 
 
 
-interface LineChartState {
+interface EmploymentRatesState {
   loading: boolean;
   error: string | null;
   chartKey: number;
   description: string;
 }
 
-interface LineChartProps {
+interface EmploymentRatesProps {
   darkMode: boolean;
 }
 
-class LineChartEmployment extends Component<LineChartProps, LineChartState> {
+class LabourEmploymentRates extends Component<EmploymentRatesProps, EmploymentRatesState> {
   private readonly provinceNames: Record<number, string> = {
     1: 'Ontario',
     2: 'Quebec',
@@ -63,7 +63,7 @@ class LineChartEmployment extends Component<LineChartProps, LineChartState> {
     3: 'Not in Labour Force'
   };
 
-  public state: LineChartState = {
+  public state: EmploymentRatesState = {
     loading: true,
     error: null,
     chartKey: Date.now(),
@@ -172,7 +172,7 @@ class LineChartEmployment extends Component<LineChartProps, LineChartState> {
     return { byProvince: employmentRatesByProvince, byEducation: employmentRatesByEducation };
   }
 
-  private readonly getLineChartData = (): any => {
+  private readonly getEmploymentRatesData = (): any => {
     const simulatedData = this.getSimulatedData();
     const employmentRates = this.calculateEmploymentRates(simulatedData);
     
@@ -288,7 +288,7 @@ class LineChartEmployment extends Component<LineChartProps, LineChartState> {
           <div style={{ height: '400px', width: '100%', maxWidth: '900px', margin: '0 auto' }}>
             <Line 
               key={chartKey}
-              data={this.getLineChartData()} 
+              data={this.getEmploymentRatesData()} 
               options={{
                 responsive: true,
                 maintainAspectRatio: false
@@ -316,4 +316,4 @@ class LineChartEmployment extends Component<LineChartProps, LineChartState> {
   }
 }
 
-export default LineChartEmployment;
+export default LabourEmploymentRates;

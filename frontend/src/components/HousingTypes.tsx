@@ -9,6 +9,7 @@ import {
   Tooltip,
   Legend
 } from 'chart.js';
+import { getAllData } from '../services/HousingDataService';
 
 // Register required Chart.js components for radar charts
 ChartJS.register(
@@ -47,7 +48,7 @@ interface RadarChartState {
 }
 
 
-class DoubleRadarChart extends Component<RadarChartProps, RadarChartState> {
+class HousingTypes extends Component<RadarChartProps, RadarChartState> {
   public state: RadarChartState = {
     cityData: {},
     loading: true,
@@ -87,14 +88,7 @@ class DoubleRadarChart extends Component<RadarChartProps, RadarChartState> {
 
   private readonly fetchData = async (): Promise<void> => {
     try {
-      // Fetch all housing data
-      const response = await fetch('/api/housingStats'); 
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      
-      const allData = await response.json();
-      console.log('Raw data for radar charts:', allData);
+      const allData = await getAllData();
       
       // Initialize city data structure with default values
       const cities = ["Vancouver", "Toronto", "Montreal", "Edmonton", "Ottawa-Gatineau"];
@@ -117,8 +111,7 @@ class DoubleRadarChart extends Component<RadarChartProps, RadarChartState> {
       allData.forEach((item: any) => {
         const city = item.censusArea;
         if (cities.includes(city)) {
-          // Add starts data - note: backend uses 'singleStarts' (singular) but we use 'singlesStarts' (plural)
-          cityData[city].singlesStarts += item.singleStarts || 0;
+          cityData[city].singlesStarts += item.singlesStarts || 0;
           cityData[city].semisStarts += item.semisStarts || 0;
           cityData[city].rowStarts += item.rowStarts || 0;
           cityData[city].apartmentStarts += item.apartmentStarts || 0;
@@ -296,7 +289,7 @@ class DoubleRadarChart extends Component<RadarChartProps, RadarChartState> {
             >Data Summary</label>
             <textarea
               id="chart-description"
-              className={`w-full p-2 border-2 border-2 ${darkMode ? 'border-white' : 'border-[#1ed1d6]'} rounded-lg resize-none ${darkMode ? 'text-white' : 'text-blue-700'}`}
+              className={`w-full p-2 border-2 ${darkMode ? 'border-white' : 'border-[#1ed1d6]'} rounded-lg resize-none ${darkMode ? 'text-white' : 'text-blue-700'}`}
               rows={5}
               value={description}
               readOnly
@@ -310,4 +303,4 @@ class DoubleRadarChart extends Component<RadarChartProps, RadarChartState> {
   }
 }
 
-export default DoubleRadarChart;
+export default HousingTypes;

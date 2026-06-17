@@ -2,10 +2,10 @@ import React, { Component } from 'react';
 import './App.css';
 import { BrowserRouter as Router, Route, Link, Routes } from 'react-router-dom';
 import ProductPitch from './components/ProductPitch';
-import HousingChart from './components/DoubleBarChart';
-import DoubleRadarChart from './components/DoubleRadarChart';
-import LineChartEmployment from './components/LineChartEmployment';
-import LabourForceStats from './components/LabourForceStats';
+import HousingTrends from './components/HousingTrends';
+import HousingTypes from './components/HousingTypes';
+import LabourEmploymentRates from './components/LabourEmploymentRates';
+import LabourForce from './components/LabourForce';
 import DateTime from './components/DateTime';
 
 interface AppState {
@@ -96,7 +96,7 @@ class App extends Component<{}, AppState> {
                       <img src={this.state.darkMode ? "./HTD.png" : "./HT.png"} alt="TitleHousing" style={{ height: '250px' }} />
                     </div>
                     <div className="max-w-4xl mx-auto">
-                      <DoubleRadarChart darkMode={this.state.darkMode} />
+                      <HousingTypes darkMode={this.state.darkMode} />
                     </div>
                   </section>
                 }></Route>
@@ -118,7 +118,7 @@ class App extends Component<{}, AppState> {
                         style={this.state.showCompletions ? { height: '300px' } : { height: '250px' }} />
                     </div>
                     <div className="max-w-4xl mx-auto">
-                      <HousingChart darkMode={this.state.darkMode}
+                      <HousingTrends darkMode={this.state.darkMode}
                         showCompletions={this.state.showCompletions} // Pass the state for showCompletions
                         onToggleView={this.handleToggleView} />
                     </div>
@@ -189,7 +189,7 @@ class App extends Component<{}, AppState> {
                       />
                     </div>
                     <div className="max-w-4xl mx-auto">
-                      <LineChartEmployment darkMode={this.state.darkMode} />
+                      <LabourEmploymentRates darkMode={this.state.darkMode} />
                     </div>
                   </section>
                 }
@@ -204,7 +204,7 @@ class App extends Component<{}, AppState> {
                       />
                     </div>
                     <div className="max-w-4xl mx-auto">
-                      <LabourForceStats darkMode={this.state.darkMode} />
+                      <LabourForce darkMode={this.state.darkMode} />
                     </div>
                   </section>
                 }

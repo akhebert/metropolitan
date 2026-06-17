@@ -1,7 +1,7 @@
-import React from 'react';
+import { vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import DoubleRadarChart from '../../components/DoubleRadarChart';
+import HousingTypes from '../../components/HousingTypes';
 
 // Mock Chart.js to avoid canvas rendering issues
 vi.mock('react-chartjs-2', () => ({
@@ -22,16 +22,17 @@ vi.mock('chart.js', () => ({
   Legend: {}
 }));
 
-describe('DoubleRadarChart Component', () => {
+describe('HousingTypes Component', () => {
   const mockProps = {
-    showCompletions: false
+    showCompletions: false,
+    darkMode: false
   };
   
   const mockHousingData = [
     {
       id: 1,
       censusArea: 'Toronto',
-      singleStarts: 200,
+      singlesStarts: 200,
       semisStarts: 150,
       rowStarts: 300,
       apartmentStarts: 800,
@@ -43,7 +44,7 @@ describe('DoubleRadarChart Component', () => {
     {
       id: 2,
       censusArea: 'Vancouver',
-      singleStarts: 150,
+      singlesStarts: 150,
       semisStarts: 100,
       rowStarts: 250,
       apartmentStarts: 600,
@@ -68,12 +69,12 @@ describe('DoubleRadarChart Component', () => {
   });
 
   it('renders loading state initially', () => {
-    render(<DoubleRadarChart {...mockProps} />);
+    render(<HousingTypes {...mockProps} />);
     expect(screen.getByText(/Loading.../i)).toBeInTheDocument();
   });
 
   it('renders the chart after data is loaded', async () => {
-    render(<DoubleRadarChart {...mockProps} />);
+    render(<HousingTypes {...mockProps} />);
     
     // Wait for loading to complete
     await waitFor(() => {
@@ -85,7 +86,7 @@ describe('DoubleRadarChart Component', () => {
   });
 
   it('allows toggling between housing starts and completions', async () => {
-    render(<DoubleRadarChart {...mockProps} />);
+    render(<HousingTypes {...mockProps} />);
     
     // Wait for loading to complete
     await waitFor(() => {

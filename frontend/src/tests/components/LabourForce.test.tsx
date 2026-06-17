@@ -1,7 +1,7 @@
-import React from 'react';
+import { vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import LabourForceStats from '../../components/LabourForceStats';
+import LabourForce from '../../components/LabourForce';
 
 // Mock Chart.js to avoid canvas rendering issues
 vi.mock('react-chartjs-2', () => ({
@@ -26,7 +26,7 @@ vi.mock('chart.js', async () => {
   }
 });
 
-describe('LabourForceStats Component', () => {
+describe('LabourForce Component', () => {
   const mockProps = {
     darkMode: false
   };
@@ -36,7 +36,7 @@ describe('LabourForceStats Component', () => {
       { period: '2019', employmentRate: 65, unemploymentRate: 5, participationRate: 75 }
     ],
     housingStartsData: [
-      { period: '2019', totalStarts: 4000, singleStarts: 1000, multiUnitStarts: 3000 }
+      { period: '2019', totalStarts: 4000, singlesStarts: 1000, multiUnitStarts: 3000 }
     ],
     timePeriodsLabels: ['2019']
   };
@@ -44,7 +44,7 @@ describe('LabourForceStats Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // Mock componentDidMount instead of trying to access private fetchData
-    vi.spyOn(LabourForceStats.prototype, 'componentDidMount').mockImplementation(function() {
+    vi.spyOn(LabourForce.prototype, 'componentDidMount').mockImplementation(function() {
       this.setState({
         loading: false,
         correlationData: mockCorrelationData,
@@ -55,20 +55,20 @@ describe('LabourForceStats Component', () => {
 
   it('renders loading state initially', () => {
     // Override componentDidMount to keep loading state
-    vi.spyOn(LabourForceStats.prototype, 'componentDidMount').mockImplementation(() => {});
-    render(<LabourForceStats {...mockProps} />);
+    vi.spyOn(LabourForce.prototype, 'componentDidMount').mockImplementation(() => {});
+    render(<LabourForce {...mockProps} />);
     expect(screen.getByText(/Loading.../i)).toBeInTheDocument();
   });
 
   it('renders the chart after data is loaded', async () => {
-    render(<LabourForceStats {...mockProps} />);
+    render(<LabourForce {...mockProps} />);
     expect(screen.getByTestId('mock-line-chart')).toBeInTheDocument();
     expect(screen.getByLabelText('Labor Force Metric:')).toBeInTheDocument();
     expect(screen.getByLabelText('Housing Type:')).toBeInTheDocument();
   });
 
   it('allows changing the labor force metric', () => {
-    render(<LabourForceStats darkMode={false} />);
+    render(<LabourForce darkMode={false} />);
     
     // Get the labor force metric dropdown
     const metricSelect = screen.getByLabelText('Labor Force Metric:');
@@ -81,20 +81,20 @@ describe('LabourForceStats Component', () => {
   });
 
   it('allows changing the housing type', () => {
-    render(<LabourForceStats darkMode={false} />);
+    render(<LabourForce darkMode={false} />);
     
     // Get the housing type dropdown
     const housingSelect = screen.getByLabelText('Housing Type:');
     
-    // Change to 'single'
-    fireEvent.change(housingSelect, { target: { value: 'single' } });
+    // Change to 'singles'
+    fireEvent.change(housingSelect, { target: { value: 'singles' } });
     
     // The chart should re-render
     expect(screen.getByTestId('mock-line-chart')).toBeInTheDocument();
   });
 
   it('renders correctly in dark mode', () => {
-    render(<LabourForceStats darkMode={true} />);
+    render(<LabourForce darkMode={true} />);
     
     // The component should render without errors in dark mode
     expect(screen.getByTestId('mock-line-chart')).toBeInTheDocument();
@@ -106,14 +106,14 @@ describe('LabourForceStats Component', () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     
     // Override componentDidMount to simulate error state
-    vi.spyOn(LabourForceStats.prototype, 'componentDidMount').mockImplementation(function() {
+    vi.spyOn(LabourForce.prototype, 'componentDidMount').mockImplementation(function() {
       this.setState({ 
         error: 'Failed to load data', 
         loading: false 
       });
     });
 
-    render(<LabourForceStats darkMode={false} />);
+    render(<LabourForce darkMode={false} />);
     
     expect(screen.getByText('Failed to load data')).toBeInTheDocument();
     
@@ -122,7 +122,7 @@ describe('LabourForceStats Component', () => {
   });
 
   it('shows data summary section with descriptive text', () => {
-    render(<LabourForceStats darkMode={false} />);
+    render(<LabourForce darkMode={false} />);
     
     expect(screen.getByText('Data Summary')).toBeInTheDocument();
     

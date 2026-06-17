@@ -12,9 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     container: gradle:7.5-jdk17
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Building backend..."
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Building backend
+        run: |
           cd backend
           ./gradlew clean build
 
@@ -24,9 +25,10 @@ jobs:
     container: gradle:7.5-jdk17
     needs: [build-backend]
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Checking backend linter..."
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Running linter
+        run: |
           cd backend
           ./gradlew check
     
@@ -35,9 +37,10 @@ jobs:
     container: node:22
     needs: [build-backend]
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Checking frontend linter..."
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Running linter
+        run: |
           cd frontend
           npm ci
           npx eslint .
@@ -47,9 +50,10 @@ jobs:
     container: python:3.11-slim
     needs: [build-backend]
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Checking ingester linter..."
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Running linter
+        run: |
           cd ingester
           pip install --upgrade pip
           apt-get update && apt-get install -y gcc python3-dev libmariadb-dev libmariadb-dev-compat && rm -rf /var/lib/apt/lists/*
@@ -62,13 +66,15 @@ jobs:
     container: gradle:7.5-jdk17
     needs: [lint-backend, lint-frontend, lint-ingester]
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Running backend tests..."
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Running backend tests
+        run: |
           cd backend
           ./gradlew test
           awk -F"," '{ instructions += $4 + $5; covered += $5 } END { print covered, "/", instructions, " instructions covered"; print "Total coverage:", 100*covered/instructions,  "%"}' build/reports/jacoco/test/jacocoTestReport.csv
-      - uses: actions/upload-artifact@v4
+      - name: Uploading test results
+        uses: actions/upload-artifact@v4
         with:
           name: backend-coverage
           path: backend/build/reports/jacoco/test
@@ -78,13 +84,15 @@ jobs:
     container: node:22
     needs: [lint-backend, lint-frontend, lint-ingester]
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Running frontend tests with Vitest..."
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Running frontend tests
+        run: |
           cd frontend
           npm ci
           npx vitest run --coverage
-      - uses: actions/upload-artifact@v4
+      - name: Uploading test results
+        uses: actions/upload-artifact@v4
         with:
           name: frontend-coverage
           path: frontend/coverage/lcov.info
@@ -94,15 +102,17 @@ jobs:
     container: python:3.11-slim
     needs: [lint-backend, lint-frontend, lint-ingester]
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo "Running ingester tests..."
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Running ingester tests
+        run: |
           cd ingester
           pip install --upgrade pip
           apt-get update && apt-get install -y gcc python3-dev libmariadb-dev libmariadb-dev-compat && rm -rf /var/lib/apt/lists/*
           pip install -r requirements.txt
           pytest --ignore=tests/integration --cov=. --cov-report=term-missing --cov-report=html --cov-report=xml --junitxml=report.xml
-      - uses: actions/upload-artifact@v4
+      - name: Uploading test results
+        uses: actions/upload-artifact@v4
         with:
           name: ingester-coverage
           path: |

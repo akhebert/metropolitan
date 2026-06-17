@@ -7,7 +7,7 @@ import { MonthlyData, fetchProcessedHousingData } from '../services/HousingDataS
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 
-interface HousingChartState {
+interface HousingTrendsState {
     startsData: MonthlyData[];
     completionsData: MonthlyData[];
     loading: boolean;
@@ -20,14 +20,14 @@ interface HousingChartState {
 }
 
   
-interface HousingChartProps {
+interface HousingTrendsProps {
     showCompletions: boolean;
     onToggleView: () => void;
     darkMode: boolean;
 }
 
-class HousingChart extends Component<HousingChartProps, HousingChartState> {
-    public state: HousingChartState = {
+class HousingTrends extends Component<HousingTrendsProps, HousingTrendsState> {
+    public state: HousingTrendsState = {
         startsData: [],
         completionsData: [],
         loading: true,
@@ -43,7 +43,7 @@ class HousingChart extends Component<HousingChartProps, HousingChartState> {
         this.loadData();
     }
 
-    public componentDidUpdate(prevProps: HousingChartProps): void {
+    public componentDidUpdate(prevProps: HousingTrendsProps): void {
         if (prevProps.showCompletions !== this.props.showCompletions) {
             this.setState({
                 showCompletions: this.props.showCompletions,
@@ -260,4 +260,4 @@ class HousingChart extends Component<HousingChartProps, HousingChartState> {
     } 
 }
 
-export default HousingChart;
+export default HousingTrends;

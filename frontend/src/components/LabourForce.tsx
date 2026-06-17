@@ -36,7 +36,7 @@ interface LaborForceData {
 interface HousingStartsData {
   period: string;
   totalStarts: number;
-  singleStarts: number;
+  singlesStarts: number;
   multiUnitStarts: number;
 }
 
@@ -47,23 +47,23 @@ interface CorrelationData {
   timePeriodsLabels: string[];
 }
 
-interface LabourForceStatsState {
+interface LabourForceState {
   correlationData: CorrelationData;
   loading: boolean;
   error: string | null;
   chartKey: number;
   selectedMetric: 'employment' | 'unemployment' | 'participation';
-  selectedHousingType: 'total' | 'single' | 'multiUnit';
+  selectedHousingType: 'total' | 'singles' | 'multiUnit';
   description: string;
 }
 
-interface LabourForceStatsProps {
+interface LabourForceProps {
   darkMode: boolean;
   // Any props can be added here if needed
 }
 
-class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStatsState> {
-  public state: LabourForceStatsState = {
+class LabourForce extends Component<LabourForceProps, LabourForceState> {
+  public state: LabourForceState = {
     correlationData: {
       laborForceData: [],
       housingStartsData: [],
@@ -127,7 +127,7 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
     let participationRate = 75 + Math.random() * 5; // 75-80%
     
     let totalStarts = 4000 + Math.random() * 1000; // 4000-5000
-    let singleStarts = 1000 + Math.random() * 500; // 1000-1500
+    let singlesStarts = 1000 + Math.random() * 500; // 1000-1500
     let multiUnitStarts = 3000 + Math.random() * 500; // 3000-3500
 
     // Year tracker
@@ -160,8 +160,8 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
       totalStarts = 16000 + employmentEffect + randomNoise;
       totalStarts = Math.max(totalStarts, 12000); // Minimum starts for annual data
       
-      singleStarts = totalStarts * (0.2 + Math.random() * 0.1); // 20-30% of total
-      multiUnitStarts = totalStarts - singleStarts;
+      singlesStarts = totalStarts * (0.2 + Math.random() * 0.1); // 20-30% of total
+      multiUnitStarts = totalStarts - singlesStarts;
       
       // Push data to arrays
       laborForceData.push({
@@ -174,7 +174,7 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
       housingStartsData.push({
         period: periodLabel,
         totalStarts,
-        singleStarts,
+        singlesStarts,
         multiUnitStarts
       });
       
@@ -198,7 +198,7 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
 
   private readonly handleHousingTypeChange = (event: React.ChangeEvent<HTMLSelectElement>): void => {
     this.setState({ 
-      selectedHousingType: event.target.value as 'total' | 'single' | 'multiUnit',
+      selectedHousingType: event.target.value as 'total' | 'singles' | 'multiUnit',
       chartKey: Date.now() 
     });
   };
@@ -226,8 +226,8 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
       switch(selectedHousingType) {
         case 'total':
           return data.totalStarts;
-        case 'single':
-          return data.singleStarts;
+        case 'singles':
+          return data.singlesStarts;
         case 'multiUnit':
           return data.multiUnitStarts;
         default:
@@ -244,7 +244,7 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
     
     const housingLabel = {
       'total': 'Total Housing Starts',
-      'single': 'Single-Unit Housing Starts',
+      'singles': 'singles-Unit Housing Starts',
       'multiUnit': 'Multi-Unit Housing Starts'
     }[selectedHousingType];
     
@@ -286,7 +286,7 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
     // Determine secondary y-axis label based on selected housing type
     const housingAxisLabel = {
       'total': 'Total Housing Starts',
-      'single': 'Single-Unit Housing Starts',
+      'singles': 'singles-Unit Housing Starts',
       'multiUnit': 'Multi-Unit Housing Starts'
     }[selectedHousingType];
     
@@ -420,7 +420,7 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
                   className="p-2 border border-gray-300 rounded-lg bg-white text-black"
                 >
                   <option value="total">Total Housing Starts</option>
-                  <option value="single">Single-Unit Housing</option>
+                  <option value="singles">singles-Unit Housing</option>
                   <option value="multiUnit">Multi-Unit Housing</option>
                 </select>
               </div>
@@ -455,4 +455,4 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
   }
 }
 
-export default LabourForceStats;
+export default LabourForce;
