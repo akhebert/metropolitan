@@ -15,7 +15,7 @@ class DataTest {
         assertEquals(100, data.getTotalStarts());
         assertEquals(50, data.getTotalComplete());
         assertEquals(12, data.getMonth());
-        assertEquals(20, data.getSingleStarts());
+        assertEquals(20, data.getSinglesStarts());
         assertEquals(10, data.getSemisStarts());
         assertEquals(30, data.getRowStarts());
         assertEquals(40, data.getApartmentStarts());
@@ -33,7 +33,7 @@ class DataTest {
         data.setTotalStarts(200);
         data.setTotalComplete(100);
         data.setMonth(6);
-        data.setSingleStarts(30);
+        data.setSinglesStarts(30);
         data.setSemisStarts(15);
         data.setRowStarts(45);
         data.setApartmentStarts(60);
@@ -47,7 +47,7 @@ class DataTest {
         assertEquals(200, data.getTotalStarts());
         assertEquals(100, data.getTotalComplete());
         assertEquals(6, data.getMonth());
-        assertEquals(30, data.getSingleStarts());
+        assertEquals(30, data.getSinglesStarts());
         assertEquals(15, data.getSemisStarts());
         assertEquals(45, data.getRowStarts());
         assertEquals(60, data.getApartmentStarts());
@@ -66,7 +66,7 @@ class DataTest {
         assertNull(data.getTotalStarts());
         assertNull(data.getTotalComplete());
         assertNull(data.getMonth());
-        assertNull(data.getSingleStarts());
+        assertNull(data.getSinglesStarts());
         assertNull(data.getSemisStarts());
         assertNull(data.getRowStarts());
         assertNull(data.getApartmentStarts());

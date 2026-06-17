@@ -22,7 +22,7 @@ public class Data {
     private Integer month;
 
     @Column(name = "singles_starts")
-    private Integer singleStarts;
+    private Integer singlesStarts;
 
     @Column(name = "semis_starts")
     private Integer semisStarts;
@@ -49,13 +49,13 @@ public class Data {
         
     }
 
-    public Data(Integer id, String censusArea, Integer totalStarts, Integer totalComplete, Integer month, Integer singleStarts, Integer semisStarts, Integer rowStarts, Integer apartmentStarts, Integer singlesComplete, Integer semisComplete, Integer rowComplete, Integer apartmentComplete) {
+    public Data(Integer id, String censusArea, Integer totalStarts, Integer totalComplete, Integer month, Integer singlesStarts, Integer semisStarts, Integer rowStarts, Integer apartmentStarts, Integer singlesComplete, Integer semisComplete, Integer rowComplete, Integer apartmentComplete) {
         this.id = id;
         this.censusArea = censusArea;
         this.totalStarts = totalStarts;
         this.totalComplete = totalComplete;
         this.month = month;
-        this.singleStarts = singleStarts;
+        this.singlesStarts = singlesStarts;
         this.semisStarts = semisStarts;
         this.rowStarts = rowStarts;
         this.apartmentStarts = apartmentStarts;
@@ -105,12 +105,12 @@ public class Data {
         this.month = month;
     }
 
-    public Integer getSingleStarts() {
-        return singleStarts;
+    public Integer getSinglesStarts() {
+        return singlesStarts;
     }
 
-    public void setSingleStarts(Integer singleStarts) {
-        this.singleStarts = singleStarts;
+    public void setSinglesStarts(Integer singlesStarts) {
+        this.singlesStarts = singlesStarts;
     }
 
     public Integer getRowStarts() {

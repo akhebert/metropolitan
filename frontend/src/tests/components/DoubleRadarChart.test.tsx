@@ -31,7 +31,7 @@ describe('DoubleRadarChart Component', () => {
     {
       id: 1,
       censusArea: 'Toronto',
-      singleStarts: 200,
+      singlesStarts: 200,
       semisStarts: 150,
       rowStarts: 300,
       apartmentStarts: 800,
@@ -43,7 +43,7 @@ describe('DoubleRadarChart Component', () => {
     {
       id: 2,
       censusArea: 'Vancouver',
-      singleStarts: 150,
+      singlesStarts: 150,
       semisStarts: 100,
       rowStarts: 250,
       apartmentStarts: 600,

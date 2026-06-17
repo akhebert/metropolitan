@@ -36,7 +36,7 @@ describe('LabourForceStats Component', () => {
       { period: '2019', employmentRate: 65, unemploymentRate: 5, participationRate: 75 }
     ],
     housingStartsData: [
-      { period: '2019', totalStarts: 4000, singleStarts: 1000, multiUnitStarts: 3000 }
+      { period: '2019', totalStarts: 4000, singlesStarts: 1000, multiUnitStarts: 3000 }
     ],
     timePeriodsLabels: ['2019']
   };
@@ -86,8 +86,8 @@ describe('LabourForceStats Component', () => {
     // Get the housing type dropdown
     const housingSelect = screen.getByLabelText('Housing Type:');
     
-    // Change to 'single'
-    fireEvent.change(housingSelect, { target: { value: 'single' } });
+    // Change to 'singles'
+    fireEvent.change(housingSelect, { target: { value: 'singles' } });
     
     // The chart should re-render
     expect(screen.getByTestId('mock-line-chart')).toBeInTheDocument();
