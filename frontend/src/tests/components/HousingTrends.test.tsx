@@ -1,7 +1,7 @@
-import React from 'react';
+import { vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import HousingChart from '../../components/DoubleBarChart';
+import HousingTrends from '../../components/HousingTrends';
 
 // Mock Chart.js to avoid canvas rendering issues
 vi.mock('react-chartjs-2', () => ({
@@ -25,7 +25,8 @@ vi.mock('chart.js', () => ({
 describe('DoubleBarChart Component', () => {
   const mockProps = {
     showCompletions: false,
-    onToggleView: vi.fn()
+    onToggleView: vi.fn(),
+    darkMode: false
   };
   
   const mockHousingData = [
@@ -59,12 +60,12 @@ describe('DoubleBarChart Component', () => {
   });
 
   it('renders loading state initially', () => {
-    render(<HousingChart {...mockProps} />);
+    render(<HousingTrends {...mockProps} />);
     expect(screen.getByText(/Loading.../i)).toBeInTheDocument();
   });
 
   it('renders the chart after data is loaded', async () => {
-    render(<HousingChart {...mockProps} />);
+    render(<HousingTrends {...mockProps} />);
     
     // Wait for loading to complete
     await waitFor(() => {
@@ -76,7 +77,7 @@ describe('DoubleBarChart Component', () => {
   });
 
   it('renders the month filter dropdown', async () => {
-    render(<HousingChart {...mockProps} />);
+    render(<HousingTrends {...mockProps} />);
     
     // Wait for loading to complete
     await waitFor(() => {

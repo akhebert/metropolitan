@@ -3,6 +3,7 @@ import { HousingData } from "../types/HousingData";
 const API_URL = '/api/housingStats';
 console.log('API_URL:', API_URL);
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
 export const getAllData = async (): Promise<HousingData[]> => {
   console.log('Fetching all data from:', `${API_URL}`);
   const url = `${API_BASE_URL}${API_URL}`;
@@ -82,14 +83,7 @@ export interface ProcessedHousingData {
 
 export const fetchProcessedHousingData = async (): Promise<ProcessedHousingData> => {
   try {
-    // Fetch all housing data
-    const response = await fetch(`${API_URL}`);
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-    
-    const allData = await response.json();
-    console.log('Raw data from API:', allData);
+    const allData = await getAllData();
     
     // Process the data to group by month
     const startsDataMap = new Map<number, MonthlyData>();

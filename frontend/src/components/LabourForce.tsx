@@ -47,7 +47,7 @@ interface CorrelationData {
   timePeriodsLabels: string[];
 }
 
-interface LabourForceStatsState {
+interface LabourForceState {
   correlationData: CorrelationData;
   loading: boolean;
   error: string | null;
@@ -57,13 +57,13 @@ interface LabourForceStatsState {
   description: string;
 }
 
-interface LabourForceStatsProps {
+interface LabourForceProps {
   darkMode: boolean;
   // Any props can be added here if needed
 }
 
-class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStatsState> {
-  public state: LabourForceStatsState = {
+class LabourForce extends Component<LabourForceProps, LabourForceState> {
+  public state: LabourForceState = {
     correlationData: {
       laborForceData: [],
       housingStartsData: [],
@@ -455,4 +455,4 @@ class LabourForceStats extends Component<LabourForceStatsProps, LabourForceStats
   }
 }
 
-export default LabourForceStats;
+export default LabourForce;
