@@ -13,10 +13,8 @@ jobs:
     container: gradle:7.5-jdk17
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo "Building backend..."
-          cd backend
-          ./gradlew clean build
+      - run: cd backend
+      - run: ./gradlew clean build
 
 # LINT STAGE
   lint-backend:
@@ -25,10 +23,8 @@ jobs:
     needs: [build-backend]
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo "Checking backend linter..."
-          cd backend
-          ./gradlew check
+      - run: cd backend
+      - run: ./gradlew check
     
   lint-frontend:
     runs-on: ubuntu-latest
@@ -36,11 +32,9 @@ jobs:
     needs: [build-backend]
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo "Checking frontend linter..."
-          cd frontend
-          npm ci
-          npx eslint .
+      - run: cd frontend
+      - run: npm ci
+      - run: npx eslint .
 
   lint-ingester:
     runs-on: ubuntu-latest
@@ -48,13 +42,11 @@ jobs:
     needs: [build-backend]
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo "Checking ingester linter..."
-          cd ingester
-          pip install --upgrade pip
-          apt-get update && apt-get install -y gcc python3-dev libmariadb-dev libmariadb-dev-compat && rm -rf /var/lib/apt/lists/*
-          pip install -r requirements.txt
-          pylint src --fail-under=9
+      - run: cd ingester
+      - run: pip install --upgrade pip
+      - run: apt-get update && apt-get install -y gcc python3-dev libmariadb-dev libmariadb-dev-compat && rm -rf /var/lib/apt/lists/*
+      - run: pip install -r requirements.txt
+      - run: pylint src --fail-under=9
 
 # TEST STAGE
   test-backend:
@@ -63,11 +55,9 @@ jobs:
     needs: [lint-backend, lint-frontend, lint-ingester]
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo "Running backend tests..."
-          cd backend
-          ./gradlew test
-          awk -F"," '{ instructions += $4 + $5; covered += $5 } END { print covered, "/", instructions, " instructions covered"; print "Total coverage:", 100*covered/instructions,  "%"}' build/reports/jacoco/test/jacocoTestReport.csv
+      - run: cd backend
+      - run: ./gradlew test
+      - run: awk -F"," '{ instructions += $4 + $5; covered += $5 } END { print covered, "/", instructions, " instructions covered"; print "Total coverage:", 100*covered/instructions,  "%"}' build/reports/jacoco/test/jacocoTestReport.csv
       - uses: actions/upload-artifact@v4
         with:
           name: backend-coverage
@@ -79,11 +69,9 @@ jobs:
     needs: [lint-backend, lint-frontend, lint-ingester]
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo "Running frontend tests with Vitest..."
-          cd frontend
-          npm ci
-          npx vitest run --coverage
+      - run: cd frontend
+      - run: npm ci
+      - run: npx vitest run --coverage
       - uses: actions/upload-artifact@v4
         with:
           name: frontend-coverage
@@ -95,13 +83,11 @@ jobs:
     needs: [lint-backend, lint-frontend, lint-ingester]
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo "Running ingester tests..."
-          cd ingester
-          pip install --upgrade pip
-          apt-get update && apt-get install -y gcc python3-dev libmariadb-dev libmariadb-dev-compat && rm -rf /var/lib/apt/lists/*
-          pip install -r requirements.txt
-          pytest --ignore=tests/integration --cov=. --cov-report=term-missing --cov-report=html --cov-report=xml --junitxml=report.xml
+      - run: cd ingester
+      - run: pip install --upgrade pip
+      - run: apt-get update && apt-get install -y gcc python3-dev libmariadb-dev libmariadb-dev-compat && rm -rf /var/lib/apt/lists/*
+      - run: pip install -r requirements.txt
+      - run: pytest --ignore=tests/integration --cov=. --cov-report=term-missing --cov-report=html --cov-report=xml --junitxml=report.xml
       - uses: actions/upload-artifact@v4
         with:
           name: ingester-coverage
