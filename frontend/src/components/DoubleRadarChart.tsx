@@ -117,8 +117,7 @@ class DoubleRadarChart extends Component<RadarChartProps, RadarChartState> {
       allData.forEach((item: any) => {
         const city = item.censusArea;
         if (cities.includes(city)) {
-          // Add starts data - note: backend uses 'singleStarts' (singular) but we use 'singlesStarts' (plural)
-          cityData[city].singlesStarts += item.singleStarts || 0;
+          cityData[city].singlesStarts += item.singlesStarts || 0;
           cityData[city].semisStarts += item.semisStarts || 0;
           cityData[city].rowStarts += item.rowStarts || 0;
           cityData[city].apartmentStarts += item.apartmentStarts || 0;
