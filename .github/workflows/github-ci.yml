@@ -1,3 +1,5 @@
+name: Build/Lint/Test
+
 on:
   push:
     branches:
@@ -74,7 +76,7 @@ jobs:
           ./gradlew test
           awk -F"," '{ instructions += $4 + $5; covered += $5 } END { print covered, "/", instructions, " instructions covered"; print "Total coverage:", 100*covered/instructions,  "%"}' build/reports/jacoco/test/jacocoTestReport.csv
       - name: Uploading test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-coverage
           path: backend/build/reports/jacoco/test
@@ -92,7 +94,7 @@ jobs:
           npm ci
           npx vitest run --coverage
       - name: Uploading test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-coverage
           path: frontend/coverage/lcov.info
@@ -112,7 +114,7 @@ jobs:
           pip install -r requirements.txt
           pytest --ignore=tests/integration --cov=. --cov-report=term-missing --cov-report=html --cov-report=xml --junitxml=report.xml
       - name: Uploading test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ingester-coverage
           path: |
